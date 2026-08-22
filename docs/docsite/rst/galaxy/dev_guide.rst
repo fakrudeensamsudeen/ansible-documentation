@@ -67,7 +67,7 @@ Container enabled
 -----------------
 
 If you are creating a Container Enabled role, pass ``--type container`` to ``ansible-galaxy role init``. This will create the same directory structure as above, but populate it
-with default files appropriate for a Container Enabled role. For example, the README.md has a slightly different structure, the .travis.yml file tests
+with default files appropriate for a Container Enabled role. For example, the ``README.md`` has a slightly different structure, the ``.travis.yml`` file tests
 the role using `Ansible Container <https://github.com/ansible/ansible-container>`_, and the meta directory includes a ``container.yml`` file.
 
 Using a custom role skeleton
@@ -81,7 +81,7 @@ A custom role skeleton directory can be supplied as follows:
 
 When a skeleton is provided, init will:
 
-- copy all files and directories from the skeleton to the new role
+- copy all files and directories from the skeleton to the skeleton directory
 - any .j2 files found outside of a templates folder will be rendered as templates. The only useful variable at the moment is role_name
 - The ``.git`` folder and any ``.git_keep`` files will not be copied
 
@@ -156,9 +156,7 @@ This only removes the role from Galaxy. It does not remove or alter the actual G
 Travis integrations
 -------------------
 
-The Travis integration described here relies on the deprecated Galaxy API v1 notification endpoint and is no longer documented as a supported workflow.
-
-For current role imports, use the ``ansible-galaxy role import`` command described in :ref:`Import a role <import_role>`.
+The Travis integration instructions in this section used the deprecated Galaxy API v1 notification endpoint and have been removed.
 
 
 .. seealso::
