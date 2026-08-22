@@ -67,7 +67,7 @@ Container enabled
 -----------------
 
 If you are creating a Container Enabled role, pass ``--type container`` to ``ansible-galaxy role init``. This will create the same directory structure as above, but populate it
-with default files appropriate for a Container Enabled role. For example, the README.md has a slightly different structure, the ``.travis.yml`` file tests
+with default files appropriate for Container Enabled roles. For example, the ``.travis.yml`` file tests
 the role using `Ansible Container <https://github.com/ansible/ansible-container>`_, and the meta directory includes a ``container.yml`` file.
 
 Using a custom role skeleton
@@ -151,61 +151,6 @@ Use the following to delete a role:
   $ ansible-galaxy role delete github_user github_repo
 
 This only removes the role from Galaxy. It does not remove or alter the actual GitHub repository.
-
-
-Travis integrations
--------------------
-
-You can create an integration or connection between a role in Galaxy and `Travis <https://travis-ci.org>`_. Once the connection is established, a build in Travis will
-automatically trigger an import in Galaxy, updating the search index with the latest information about the role.
-
-You create the integration using the ``setup`` command with your API token. You will
-also need an account in Travis, and your Travis token. Once you are ready, use the following command to create the integration:
-
-.. code-block:: bash
-
-  $ ansible-galaxy role setup travis github_user github_repo xxx-travis-token-xxx
-
-The setup command requires your Travis token, however the token is not stored in Galaxy. It is used along with the GitHub username and repo to create a hash as described
-in `the Travis documentation <https://docs.travis-ci.com/user/notifications/>`_. The hash is stored in Galaxy and used to verify notifications received from Travis.
-
-The setup command enables Galaxy to respond to notifications. To configure Travis to run a build on your repository and send a notification, follow the
-`Travis getting started guide <https://docs.travis-ci.com/user/getting-started/>`_.
-
-To instruct Travis to notify Galaxy when a build completes, add the following to your .travis.yml file:
-
-.. code-block:: text
-
-    notifications:
-        webhooks: https://galaxy.ansible.com/api/v1/notifications/
-
-
-List Travis integrations
-^^^^^^^^^^^^^^^^^^^^^^^^
-
-Use the ``--list`` option to display your Travis integrations:
-
-.. code-block:: bash
-
-      $ ansible-galaxy role setup --list travis github_user github_repo xxx-travis-token-xxx
-
-
-      ID         Source     Repo
-      ---------- ---------- ----------
-      2          travis     github_user/github_repo
-      1          travis     github_user/github_repo
-
-
-Remove Travis integrations
-^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Use the ``--remove`` option to disable and remove a Travis integration:
-
-  .. code-block:: bash
-
-    $ ansible-galaxy role setup --remove ID
-
-Provide the ID of the integration to be disabled. You can find the ID by using the ``--list`` option.
 
 
 .. seealso::
